@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学生事务管理系统 - 违纪处分公示</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:"Microsoft YaHei","SimSun",sans-serif;color:#333;background:#f0f2f5;line-height:2;}
+#container {max-width:1000px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;}
+.system-header {background:#165DFF;color:#fff;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;font-size:14px;border-radius:4px 4px 0 0;margin-top:30px;}
+.doc-wrap {background:#fff;padding:50px 60px;box-shadow:0 2px 10px rgba(0,0,0,0.08);flex:1;}
+.doc-title {text-align:center;font-size:22px;font-weight:bold;margin-bottom:30px;}
+.doc-info {display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:10px;border-bottom:1px dashed #ccc;margin-bottom:20px;}
+.doc-content ol {margin:15px 0 15px 45px;}
+.doc-sign {text-align:right;margin-top:50px;}
+.back-btn {display:inline-block;margin:20px 0;padding:8px 20px;background:#165DFF;color:#fff;text-decoration:none;border-radius:4px;font-size:14px;}
+.back-btn:hover {background:#0e4bcc;}
+footer {text-align:center;padding:20px;font-size:13px;color:#999;}
+@media (max-width:768px) {
+    .doc-wrap {padding:25px 20px;}
+    .system-header {font-size:12px;padding:8px 12px;}
+}
+</style>
+</head>
+<body>
+<div id="container">
+    <div class="system-header">
+        <span>学生事务管理系统 V2.1</span>
+        <span>权限：校内局域网公开</span>
+    </div>
+    
+    <div class="doc-wrap">
+        <h2 class="doc-title">学生处分记录</h2>
+        <div class="doc-info">
+            <span>姓名：黎铭</span>
+            <span>班级：高二（3）班</span>
+            <span>档案编号：2021-07-20-011</span>
+        </div>
+        <div class="doc-info">
+            <span>处分类型：记过处分</span>
+        </div>
+        <div class="doc-content">
+            <p>处分原因：该生多次违反《育华日常行为规范铁律》，具体事项如下：</p>
+            <ol>
+                <li>早读期间拒不起立朗读，多次顶撞巡查教官，态度恶劣。</li>
+                <li>连续一周在晚寝后申请上厕所，单次时长超过15分钟，疑似故意拖延。</li>
+                <li>屡次在课间休息时与相邻班级学生交头接耳，传递纸条，涉嫌私下串联。</li>
+                <li>在周记中书写消极言论，经劝导仍不悔改。</li>
+            </ol>
+            <p>经政教处研究决定，给予黎铭同学记过处分一次，取消本学年一切评优资格，并于2021年7月20日至7月27日进入“静思强化班”进行7天全封闭反思训练。望全体同学引以为戒。</p>
+        </div>
+        <div class="doc-sign">
+            <p>洪州市育华寄宿高中政教处</p>
+            <p>2021年7月20日</p>
+        </div>
+        <a href="index.html" class="back-btn">返回首页</a>
+    </div>
+
+    <footer>
+        <small>本页面为校内系统公示内容，禁止外传</small>
+    </footer>
+</div>
+</body>
+</html>

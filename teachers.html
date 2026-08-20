@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>名师风采 - 洪州市育华寄宿高中</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:"Microsoft YaHei","SimSun",sans-serif;color:#333;background:#f5f7fa;line-height:1.8;}
+#container {max-width:1200px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 12px rgba(0,0,0,0.08);display:flex;flex-direction:column;}
+header {display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:#fff;border-bottom:3px solid #165DFF;}
+#logo h1 {color:#165DFF;font-size:24px;font-weight:700;letter-spacing:1px;}
+#logo a {text-decoration:none;color:inherit;}
+#search-form {display:flex;align-items:center;}
+#search-input {width:260px;height:36px;padding:0 12px;border:1px solid #d0d7de;border-right:none;border-radius:4px 0 0 4px;outline:none;font-size:14px;}
+#search-input:focus {border-color:#165DFF;}
+#search-form button {height:36px;padding:0 18px;background:#165DFF;color:#fff;border:none;border-radius:0 4px 4px 0;cursor:pointer;font-size:14px;}
+#search-form button:hover {background:#0e4bcc;}
+#menubar {background:#165DFF;}
+#menubar ul {display:flex;list-style:none;justify-content:center;flex-wrap:wrap;}
+#menubar a {display:block;padding:14px 28px;color:#fff;text-decoration:none;font-size:16px;transition:background 0.2s;}
+#menubar a:hover,#menubar a.active {background:#0e4bcc;}
+.page-banner {background:#165DFF;color:#fff;padding:35px 40px;font-size:28px;font-weight:bold;}
+.content-wrap {padding:45px 50px;flex:1;}
+.teacher-card {display:flex;gap:30px;padding:30px;margin-bottom:25px;background:#f8faff;border-radius:8px;border:1px solid #e0e7ff;}
+.teacher-avatar {width:120px;height:160px;flex-shrink:0;border-radius:4px;overflow:hidden;}
+.teacher-avatar img {width:100%;height:100%;object-fit:cover;}
+.teacher-info h3 {color:#165DFF;font-size:20px;margin-bottom:8px;}
+.teacher-title {color:#666;margin-bottom:12px;font-size:14px;}
+.teacher-info p {color:#444;font-size:15px;}
+footer {background:#165DFF;color:#fff;text-align:center;padding:20px;font-size:14px;}
+footer small {display:block;line-height:1.8;opacity:0.9;}
+@media (max-width:768px) {
+    header {flex-direction:column;gap:15px;padding:15px;}
+    #search-input {width:200px;}
+    #menubar a {padding:10px 14px;font-size:14px;}
+    .content-wrap {padding:25px 20px;}
+    .teacher-card {flex-direction:column;gap:15px;}
+    .teacher-avatar {width:100%;height:180px;}
+}
+</style>
+</head>
+<body>
+<div id="container">
+    <header>
+        <h1 id="logo"><a href="index.html">洪州市育华寄宿高中</a></h1>
+        <div id="header-box">
+            <form id="search-form" onsubmit="handleSearch(event)">
+                <input type="text" id="search-input" name="q" placeholder="搜索站内内容...">
+                <button type="submit">搜索</button>
+            </form>
+        </div>
+    </header>
+
+    <div id="menubar">
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="school-overview.html">学校概况</a></li>
+                <li><a href="school-features.html">办学特色</a></li>
+                <li><a href="teachers.html" class="active">名师风采</a></li>
+                <li><a href="campus-management.html">校园管理</a></li>
+                <li><a href="home-school.html">家校共建</a></li>
+                <li><a href="enrollment.html">招生专栏</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="page-banner">名师风采</div>
+
+    <div class="content-wrap">
+        <div class="teacher-card">
+            <div class="teacher-avatar">
+                <img src="./yuhua/touxiang1.jpg" alt="张德山 校长">
+            </div>
+            <div class="teacher-info">
+                <h3>张德山 校长</h3>
+                <div class="teacher-title">中学高级教师 / 原省重点高中副校长 / 30年教龄</div>
+                <p>从事高中教育与管理工作三十年，深耕民办教育领域十五年，擅长问题学生转化与学校精细化管理。提出“三阶重塑”教育理念，带领学校实现升学率连年攀升。教育信念：每一个孩子都有向上的本心，关键在于正确的引导与严格的锤炼。</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="teacher-avatar">
+                <img src="./yuhua/touxiang2.jpg" alt="刘慧琴 教务主任">
+            </div>
+            <div class="teacher-info">
+                <h3>刘慧琴 教务主任</h3>
+                <div class="teacher-title">中学数学高级教师 / 市学科带头人 / 25年教龄</div>
+                <p>主管学校教学工作，精通高中数学教学与分层教学体系搭建。擅长将复杂知识点拆解简化，让基础薄弱的学生也能听懂学会。所带班级数学平均分提升幅度连续多年居全市同类学校前列。教学风格严谨细致，对学生要求严格又不失耐心。</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="teacher-avatar">
+                <img src="./yuhua/touxiang3.jpg" alt="王志强 德育处主任">
+            </div>
+            <div class="teacher-info">
+                <h3>王志强 德育处主任</h3>
+                <div class="teacher-title">退役武警上尉 / 国家二级心理咨询师 / 12年德育管理经验</div>
+                <p>负责学校军事化管理与德育工作，组建专业教官团队，制定完善的学生行为规范体系。擅长青少年行为矫正与心理疏导，处理过近千例叛逆、厌学、网瘾案例，被学生称为“严在脸上，爱在心里”的王主任。</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="teacher-avatar">
+                <img src="./yuhua/touxiang4.jpg" alt="陈秀梅 语文骨干教师">
+            </div>
+            <div class="teacher-info">
+                <h3>陈秀梅 语文骨干教师</h3>
+                <div class="teacher-title">中学语文一级教师 / 高三把关教师 / 18年教龄</div>
+                <p>连续十年担任高三语文教学工作，深谙高考命题规律，尤其擅长作文提分与古诗文快速突破。教学风格生动细腻，注重培养学生阅读习惯与人文素养，多篇教学论文获市级奖项。坚信语文是唤醒学生内心力量的重要学科。</p>
+            </div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="teacher-avatar">
+                <img src="./yuhua/touxiang5.jpg" alt="李建国 英语骨干教师">
+            </div>
+            <div class="teacher-info">
+                <h3>李建国 英语骨干教师</h3>
+                <div class="teacher-title">中学英语一级教师 / 词汇速记专家 / 15年教龄</div>
+                <p>独创“词根联想+语境记忆”单词教学法，帮助大量英语基础薄弱的学生快速突破词汇关。课堂节奏紧凑、方法实用，擅长将复杂语法系统化、简单化。连续多年获评“学生最喜爱的教师”。</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <small>© 2021-2025 洪州市育华寄宿高中 版权所有</small>
+        <small>办学许可证号：洪教民字第XXXXXX号 | 校址：洪州市昌北区育华路88号</small>
+    </footer>
+</div>
+
+<script>
+function handleSearch(event) {
+    event.preventDefault();
+    const keyword = document.getElementById('search-input').value.trim();
+    switch(keyword) {
+        case '黎铭': window.location.href='discipline-liming.html'; break;
+        case '2021': window.location.href='forum-2021.html'; break;
+        case 'ZNH': case 'znh': window.location.href='graduate-znh.html'; break;
+        case '灵魂猎手公司': window.location.href='diary-sh.html'; break;
+        default: alert('未找到相关内容，请尝试其他关键词');
+    }
+}
+</script>
+</body>
+</html>

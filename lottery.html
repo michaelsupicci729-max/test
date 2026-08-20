@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>测评抽奖 - 洪州市育华寄宿高中</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:"Microsoft YaHei","SimSun",sans-serif;background:#f5f7fa;}
+.lottery-wrap {
+    max-width:500px;
+    margin:100px auto;
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 0 20px rgba(0,0,0,0.08);
+    padding:50px 40px;
+    text-align:center;
+}
+.lottery-title {
+    font-size:26px;
+    color:#165DFF;
+    margin-bottom:15px;
+}
+.lottery-tip {
+    color:#666;
+    margin-bottom:40px;
+    font-size:15px;
+}
+.lottery-box {
+    width:200px;
+    height:200px;
+    border:8px solid #165DFF;
+    border-radius:50%;
+    margin:0 auto 40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    color:#165DFF;
+    background:#f5f9ff;
+}
+.lottery-btn {
+    display:inline-block;
+    padding:14px 60px;
+    background:#165DFF;
+    color:#fff;
+    text-decoration:none;
+    border-radius:8px;
+    font-size:18px;
+    border:none;
+    cursor:pointer;
+}
+.lottery-btn:hover {background:#0e4bcc;}
+</style>
+</head>
+<body>
+<div class="lottery-wrap">
+    <h2 class="lottery-title">心理测评专属抽奖</h2>
+    <p class="lottery-tip">完成测评即可参与抽奖，100%中奖</p>
+    <div class="lottery-box">神秘礼包</div>
+    <button class="lottery-btn" onclick="goDraw()">确认抽奖</button>
+</div>
+
+<script>
+function goDraw() {
+    window.location.href = 'weimu-login.html';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>招生专栏 - 洪州市育华寄宿高中</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:"Microsoft YaHei","SimSun",sans-serif;color:#333;background:#f5f7fa;line-height:1.8;}
+#container {max-width:1200px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 12px rgba(0,0,0,0.08);display:flex;flex-direction:column;}
+header {display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:#fff;border-bottom:3px solid #165DFF;}
+#logo h1 {color:#165DFF;font-size:24px;font-weight:700;letter-spacing:1px;}
+#logo a {text-decoration:none;color:inherit;}
+#search-form {display:flex;align-items:center;}
+#search-input {width:260px;height:36px;padding:0 12px;border:1px solid #d0d7de;border-right:none;border-radius:4px 0 0 4px;outline:none;font-size:14px;}
+#search-input:focus {border-color:#165DFF;}
+#search-form button {height:36px;padding:0 18px;background:#165DFF;color:#fff;border:none;border-radius:0 4px 4px 0;cursor:pointer;font-size:14px;}
+#search-form button:hover {background:#0e4bcc;}
+#menubar {background:#165DFF;}
+#menubar ul {display:flex;list-style:none;justify-content:center;flex-wrap:wrap;}
+#menubar a {display:block;padding:14px 28px;color:#fff;text-decoration:none;font-size:16px;transition:background 0.2s;}
+#menubar a:hover,#menubar a.active {background:#0e4bcc;}
+.page-banner {background:#165DFF;color:#fff;padding:35px 40px;font-size:28px;font-weight:bold;}
+.content-wrap {padding:45px 50px;flex:1;}
+.content-wrap h2 {color:#165DFF;margin:30px 0 15px 0;padding-bottom:8px;border-bottom:1px solid #e0e7ff;}
+.content-wrap h2:first-child {margin-top:0;}
+.enroll-box {background:#f5f9ff;padding:30px;border-radius:8px;margin-bottom:25px;}
+.enroll-box h3 {color:#165DFF;margin-bottom:15px;}
+.enroll-list {margin-left:25px;}
+.enroll-list li {margin-bottom:10px;color:#444;}
+.fee-table {width:100%;border-collapse:collapse;margin:15px 0;}
+.fee-table th, .fee-table td {border:1px solid #d0d7de;padding:15px;text-align:center;}
+.fee-table th {background:#165DFF;color:#fff;font-weight:normal;}
+.apply-btn {display:block;width:200px;height:50px;line-height:50px;text-align:center;background:#165DFF;color:#fff;text-decoration:none;border-radius:6px;font-size:18px;margin:30px auto;border:none;cursor:pointer;}
+.apply-btn:hover {background:#0e4bcc;}
+
+/* 预约无效弹窗 */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+.modal-overlay.active {
+    display: flex;
+}
+.modal-box {
+    background: #000;
+    border: 2px solid #ff2222;
+    padding: 50px 80px;
+    text-align: center;
+}
+.modal-text {
+    color: #ff2222;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    font-family: "SimHei", sans-serif;
+}
+.modal-close {
+    margin-top: 30px;
+    padding: 8px 25px;
+    background: #000;
+    color: #ff2222;
+    border: 1px solid #ff2222;
+    cursor: pointer;
+    font-size: 14px;
+}
+.modal-close:hover {
+    background: #ff2222;
+    color: #000;
+}
+
+footer {background:#165DFF;color:#fff;text-align:center;padding:20px;font-size:14px;}
+footer small {display:block;line-height:1.8;opacity:0.9;}
+@media (max-width:768px) {
+    header {flex-direction:column;gap:15px;padding:15px;}
+    #search-input {width:200px;}
+    #menubar a {padding:10px 14px;font-size:14px;}
+    .content-wrap {padding:25px 20px;}
+    .enroll-box {padding:20px;}
+    .modal-box {padding: 30px 40px;}
+    .modal-text {font-size: 18px;}
+}
+</style>
+</head>
+<body>
+<div id="container">
+    <header>
+        <h1 id="logo"><a href="index.html">洪州市育华寄宿高中</a></h1>
+        <div id="header-box">
+            <form id="search-form" onsubmit="handleSearch(event)">
+                <input type="text" id="search-input" name="q" placeholder="搜索站内内容...">
+                <button type="submit">搜索</button>
+            </form>
+        </div>
+    </header>
+
+    <div id="menubar">
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="school-overview.html">学校概况</a></li>
+                <li><a href="school-features.html">办学特色</a></li>
+                <li><a href="teachers.html">名师风采</a></li>
+                <li><a href="campus-management.html">校园管理</a></li>
+                <li><a href="home-school.html">家校共建</a></li>
+                <li><a href="enrollment.html" class="active">招生专栏</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="page-banner">招生专栏</div>
+
+    <div class="content-wrap">
+        <div class="enroll-box">
+            <h3>招生对象</h3>
+            <ul class="enroll-list">
+                <li>应届初中毕业生，年龄15-17周岁，户籍不限</li>
+                <li>存在厌学、叛逆、网瘾、自控力差等问题，希望矫正习惯、提升学业的学生</li>
+                <li>基础薄弱但有上进心，愿意接受严格管理、渴望逆袭的学生</li>
+                <li>身体健康，无传染性疾病、无严重心理疾病、无犯罪记录</li>
+            </ul>
+        </div>
+
+        <div class="enroll-box">
+            <h3>报名流程</h3>
+            <ol class="enroll-list">
+                <li><strong>电话咨询：</strong>拨打招生热线，初步了解学校情况与管理政策</li>
+                <li><strong>到校参观：</strong>预约到校参观校园、观摩日常管理、与招生老师面对面沟通</li>
+                <li><strong>入学测评：</strong>学生参加学业基础测试与行为心理评估，确定适配度</li>
+                <li><strong>签署协议：</strong>确认入学后，家长签署《管理知情同意书》《行为惩戒授权书》等相关文件</li>
+                <li><strong>办理入学：</strong>完成缴费、注册、物资领取，正式入班开始学习生活</li>
+            </ol>
+        </div>
+
+        <h2>收费标准</h2>
+        <table class="fee-table">
+            <tr><th>项目</th><th>费用</th><th>说明</th></tr>
+            <tr><td>学费</td><td>12800元/学期</td><td>含文化课教学、辅导、德育课程</td></tr>
+            <tr><td>住宿费</td><td>1800元/学期</td><td>6人间标准宿舍，空调、热水齐全</td></tr>
+            <tr><td>伙食费</td><td>3000元/学期</td><td>一日三餐配餐制，营养管饱</td></tr>
+            <tr><td>杂费</td><td>1200元/学期</td><td>含书本、校服、床上用品、保险等</td></tr>
+            <tr><td>军事化管理费</td><td>2000元/学期</td><td>含教官团队、日常管理、行为训练</td></tr>
+        </table>
+
+        <button class="apply-btn" onclick="showInvalidModal()">立即预约咨询</button>
+
+        <h2>常见问题</h2>
+        <div class="enroll-box">
+            <h3>Q：学校是全封闭的吗？多久可以回家一次？</h3>
+            <p>A：是的，学校实行全封闭管理。高一、高二每月放假一次，每次1天；高三每两个月安排1天假期。假期统一由家长接送，不允许学生独自离校。</p>
+        </div>
+        <div class="enroll-box">
+            <h3>Q：孩子叛逆严重、不愿意来怎么办？</h3>
+            <p>A：很多孩子初期都会有抵触情绪，这是正常的。我们有专业的心理老师与教官团队，会通过科学的方式引导孩子适应。家长只需配合学校，坚持一段时间，孩子都会逐步适应并发生转变。</p>
+        </div>
+        <div class="enroll-box">
+            <h3>Q：学校会有惩戒措施吗？是否存在体罚？</h3>
+            <p>A：学校对严重违纪、屡教不改的学生，会依照相关法律法规实施规范的行为惩戒措施，所有惩戒均有明确标准与全程记录，杜绝随意、无度的体罚。所有惩戒措施均需家长在入学前签署《行为惩戒知情同意书》后方可执行，家长享有充分知情权与选择权。惩戒的目的是矫正不良行为、建立规则意识，帮助孩子养成自律的品格。</p>
+        </div>
+        <div class="enroll-box">
+            <h3>Q：孩子入学后可以随时探视吗？</h3>
+            <p>A：不建议随意探视，以免打乱学生的适应节奏与学习状态。每月放假期间可正常团聚，日常如有特殊情况需探视，请提前与班主任预约，经审批后可在指定区域会面。</p>
+        </div>
+    </div>
+
+    <footer>
+        <small>© 2021-2025 洪州市育华寄宿高中 版权所有</small>
+        <small>办学许可证号：洪教民字第XXXXXX号 | 校址：洪州市昌北区育华路88号</small>
+    </footer>
+</div>
+
+<!-- 预约无效弹窗 -->
+<div id="invalidModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-text">您的预约无效</div>
+        <button class="modal-close" onclick="closeModal()">确定</button>
+    </div>
+</div>
+
+<script>
+function handleSearch(event) {
+    event.preventDefault();
+    const keyword = document.getElementById('search-input').value.trim();
+    switch(keyword) {
+        case '黎铭': window.location.href='discipline-liming.html'; break;
+        case '2021': window.location.href='forum-2021.html'; break;
+        case 'ZNH': case 'znh': window.location.href='graduate-znh.html'; break;
+        case '灵魂猎手公司': window.location.href='diary-sh.html'; break;
+        default: alert('未找到相关内容，请尝试其他关键词');
+    }
+}
+
+// 显示预约无效弹窗
+function showInvalidModal() {
+    document.getElementById('invalidModal').classList.add('active');
+}
+
+// 关闭弹窗
+function closeModal() {
+    document.getElementById('invalidModal').classList.remove('active');
+}
+</script>
+</body>
+</html>

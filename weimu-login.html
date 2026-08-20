@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 - 帷幕观察</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:"Microsoft YaHei",sans-serif;background:#f0f5f0;}
+.login-wrap {
+    max-width:420px;
+    margin:120px auto;
+    background:#fff;
+    border-radius:8px;
+    box-shadow:0 2px 12px rgba(0,60,0,0.1);
+    padding:45px 40px;
+}
+.login-logo {
+    text-align:center;
+    font-size:22px;
+    color:#2d8a4e;
+    font-weight:bold;
+    margin-bottom:35px;
+    letter-spacing:2px;
+}
+.form-item {margin-bottom:20px;}
+.form-item label {
+    display:block;
+    font-size:14px;
+    color:#555;
+    margin-bottom:8px;
+}
+.input-group {
+    display:flex;
+    align-items:center;
+    border:1px solid #d0ddd0;
+    border-radius:4px;
+    overflow:hidden;
+}
+.input-group input {
+    flex:1;
+    padding:12px 15px;
+    border:none;
+    outline:none;
+    font-size:15px;
+    background:#fafdfa;
+}
+.input-group input:disabled {
+    background:#f0f0f0;
+    color:#888;
+    cursor:not-allowed;
+}
+.edit-btn {
+    padding:0 15px;
+    height:100%;
+    background:#f0f0f0;
+    border:none;
+    border-left:1px solid #d0ddd0;
+    cursor:pointer;
+    font-size:13px;
+    color:#666;
+}
+.login-btn {
+    width:100%;
+    padding:13px;
+    background:#2d8a4e;
+    color:#fff;
+    border:none;
+    border-radius:4px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+.login-btn:hover {background:#247a42;}
+.tip-text {
+    text-align:center;
+    margin-top:20px;
+    font-size:13px;
+    color:#999;
+}
+</style>
+</head>
+<body>
+<div class="login-wrap">
+    <div class="login-logo">帷幕观察 · Veil Observer</div>
+    <div class="form-item">
+        <label>账号</label>
+        <div class="input-group">
+            <input type="text" id="account" value="NanHua Cheuk" disabled>
+            <button class="edit-btn" onclick="lockTip()">编辑</button>
+        </div>
+    </div>
+    <div class="form-item">
+        <label>密码</label>
+        <input type="password" id="password" placeholder="请输入密码" style="width:100%;padding:12px 15px;border:1px solid #d0ddd0;border-radius:4px;outline:none;font-size:15px;background:#fafdfa;">
+    </div>
+    <button class="login-btn" onclick="handleLogin()">登录</button>
+    <p class="tip-text">匿名社交平台 · 记录你的隐秘思绪</p>
+</div>
+
+<script>
+function lockTip() {
+    alert('此项已锁定');
+}
+
+function handleLogin() {
+    const pwd = document.getElementById('password').value;
+    if (pwd === '3063769551') {
+        window.location.href = 'weimu-blog.html';
+    } else {
+        alert('密码错误，请重新输入');
+    }
+}
+</script>
+</body>
+</html>

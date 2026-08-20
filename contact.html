@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>联系我们 - 洪州市育华寄宿高中</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:"Microsoft YaHei","SimSun",sans-serif;color:#333;background:#f5f7fa;line-height:1.8;}
+#container {max-width:1200px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 12px rgba(0,0,0,0.08);display:flex;flex-direction:column;}
+header {display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:#fff;border-bottom:3px solid #165DFF;}
+#logo h1 {color:#165DFF;font-size:24px;font-weight:700;letter-spacing:1px;}
+#logo a {text-decoration:none;color:inherit;}
+#search-form {display:flex;align-items:center;}
+#search-input {width:260px;height:36px;padding:0 12px;border:1px solid #d0d7de;border-right:none;border-radius:4px 0 0 4px;outline:none;font-size:14px;}
+#search-input:focus {border-color:#165DFF;}
+#search-form button {height:36px;padding:0 18px;background:#165DFF;color:#fff;border:none;border-radius:0 4px 4px 0;cursor:pointer;font-size:14px;}
+#search-form button:hover {background:#0e4bcc;}
+#menubar {background:#165DFF;}
+#menubar ul {display:flex;list-style:none;justify-content:center;flex-wrap:wrap;}
+#menubar a {display:block;padding:14px 28px;color:#fff;text-decoration:none;font-size:16px;transition:background 0.2s;}
+#menubar a:hover,#menubar a.active {background:#0e4bcc;}
+.page-banner {background:#165DFF;color:#fff;padding:35px 40px;font-size:28px;font-weight:bold;}
+.content-wrap {padding:45px 50px;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.contact-info h2 {color:#165DFF;margin-bottom:20px;font-size:24px;}
+.info-item {margin-bottom:25px;padding-left:15px;border-left:4px solid #165DFF;}
+.info-item h4 {color:#333;margin-bottom:8px;font-size:17px;}
+.info-item p {color:#555;font-size:15px;}
+.map-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-top: 20px;
+    display: block;
+    border: 1px solid #e0e7ff;
+}
+.message-form {background:#f5f9ff;padding:30px;border-radius:8px;}
+.message-form h2 {color:#165DFF;margin-bottom:20px;font-size:24px;}
+.form-group {margin-bottom:18px;}
+.form-group label {display:block;margin-bottom:6px;color:#444;font-size:14px;}
+.form-group input, .form-group textarea {width:100%;padding:10px 12px;border:1px solid #d0d7de;border-radius:4px;font-size:14px;outline:none;font-family:inherit;}
+.form-group input:focus, .form-group textarea:focus {border-color:#165DFF;}
+.form-group textarea {height:120px;resize:vertical;}
+.submit-btn {width:100%;padding:12px;background:#165DFF;color:#fff;border:none;border-radius:4px;font-size:16px;cursor:pointer;}
+.submit-btn:hover {background:#0e4bcc;}
+footer {background:#165DFF;color:#fff;text-align:center;padding:20px;font-size:14px;}
+footer small {display:block;line-height:1.8;opacity:0.9;}
+@media (max-width:768px) {
+    header {flex-direction:column;gap:15px;padding:15px;}
+    #search-input {width:200px;}
+    #menubar a {padding:10px 14px;font-size:14px;}
+    .content-wrap {padding:25px 20px;grid-template-columns:1fr;gap:30px;}
+    .map-img {height: 220px;}
+}
+</style>
+</head>
+<body>
+<div id="container">
+    <header>
+        <h1 id="logo"><a href="index.html">洪州市育华寄宿高中</a></h1>
+        <div id="header-box">
+            <form id="search-form" onsubmit="handleSearch(event)">
+                <input type="text" id="search-input" name="q" placeholder="搜索站内内容...">
+                <button type="submit">搜索</button>
+            </form>
+        </div>
+    </header>
+
+    <div id="menubar">
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="school-overview.html">学校概况</a></li>
+                <li><a href="school-features.html">办学特色</a></li>
+                <li><a href="teachers.html">名师风采</a></li>
+                <li><a href="campus-management.html">校园管理</a></li>
+                <li><a href="home-school.html">家校共建</a></li>
+                <li><a href="enrollment.html">招生专栏</a></li>
+                <li><a href="contact.html" class="active">联系我们</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="page-banner">联系我们</div>
+
+    <div class="content-wrap">
+        <div class="contact-info">
+            <h2>联系方式</h2>
+            <div class="info-item">
+                <h4>招生咨询热线</h4>
+                <p>0791-XXXXXXX</p>
+                <p>工作时间：周一至周日 8:00-20:00</p>
+            </div>
+            <div class="info-item">
+                <h4>学校地址</h4>
+                <p>洪州市昌北区育华路88号</p>
+                <p>邮编：330000</p>
+            </div>
+            <div class="info-item">
+                <h4>校长信箱</h4>
+                <p>yuhua@yuhuabording.com</p>
+                <p>欢迎家长提出宝贵意见与建议</p>
+            </div>
+            <div class="info-item">
+                <h4>乘车路线</h4>
+                <p>市内乘118路、302路公交至“育华高中站”下车即到</p>
+                <p>自驾导航搜索“洪州市育华寄宿高中”</p>
+            </div>
+            <!-- 学校位置地图 -->
+            <img src="./yuhua/ditu.png" alt="学校位置地图" class="map-img">
+        </div>
+
+        <div class="message-form">
+            <h2>在线咨询</h2>
+            <form onsubmit="handleConsultSubmit(event);">
+                <div class="form-group">
+                    <label>家长姓名</label>
+                    <input type="text" id="parentName" placeholder="请输入您的姓名">
+                </div>
+                <div class="form-group">
+                    <label>联系电话</label>
+                    <input type="tel" placeholder="请输入您的手机号">
+                </div>
+                <div class="form-group">
+                    <label>学生年级</label>
+                    <input type="text" placeholder="如：初三、高一">
+                </div>
+                <div class="form-group">
+                    <label>咨询内容</label>
+                    <textarea placeholder="请描述您想咨询的问题..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">提交咨询</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <small>© 2021-2025 洪州市育华寄宿高中 版权所有</small>
+        <small>办学许可证号：洪教民字第XXXXXX号 | 校址：洪州市昌北区育华路88号</small>
+    </footer>
+</div>
+
+<script>
+function handleSearch(event) {
+    event.preventDefault();
+    const keyword = document.getElementById('search-input').value.trim();
+    switch(keyword) {
+        case '黎铭': window.location.href='discipline-liming.html'; break;
+        case '2021': window.location.href='forum-2021.html'; break;
+        case 'ZNH': case 'znh': window.location.href='graduate-znh.html'; break;
+        case '灵魂猎手公司': window.location.href='diary-sh.html'; break;
+        default: alert('未找到相关内容，请尝试其他关键词');
+    }
+}
+
+// 在线咨询提交逻辑
+function handleConsultSubmit(event) {
+    event.preventDefault();
+    const name = document.getElementById('parentName').value.trim();
+    
+    if (name === '南华') {
+        alert('你从未得到原谅');
+    } else if (name === '周榕月') {
+        alert('？！猛猛！？');
+    } else {
+        alert('提交成功，我们会尽快与您联系');
+    }
+}
+</script>
+</body>
+</html>

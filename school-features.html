@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>办学特色 - 洪州市育华寄宿高中</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:"Microsoft YaHei","SimSun",sans-serif;color:#333;background:#f5f7fa;line-height:1.8;}
+#container {max-width:1200px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 12px rgba(0,0,0,0.08);display:flex;flex-direction:column;}
+header {display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:#fff;border-bottom:3px solid #165DFF;}
+#logo h1 {color:#165DFF;font-size:24px;font-weight:700;letter-spacing:1px;}
+#logo a {text-decoration:none;color:inherit;}
+#search-form {display:flex;align-items:center;}
+#search-input {width:260px;height:36px;padding:0 12px;border:1px solid #d0d7de;border-right:none;border-radius:4px 0 0 4px;outline:none;font-size:14px;}
+#search-input:focus {border-color:#165DFF;}
+#search-form button {height:36px;padding:0 18px;background:#165DFF;color:#fff;border:none;border-radius:0 4px 4px 0;cursor:pointer;font-size:14px;}
+#search-form button:hover {background:#0e4bcc;}
+#menubar {background:#165DFF;}
+#menubar ul {display:flex;list-style:none;justify-content:center;flex-wrap:wrap;}
+#menubar a {display:block;padding:14px 28px;color:#fff;text-decoration:none;font-size:16px;transition:background 0.2s;}
+#menubar a:hover,#menubar a.active {background:#0e4bcc;}
+.page-banner {background:#165DFF;color:#fff;padding:35px 40px;font-size:28px;font-weight:bold;}
+.content-wrap {padding:45px 50px;flex:1;}
+.feature-block {margin-bottom:40px;padding:30px;background:#f8faff;border-radius:8px;border-left:5px solid #165DFF;}
+.feature-block h2 {color:#165DFF;margin-bottom:15px;font-size:22px;}
+.feature-block p {margin-bottom:12px;color:#444;font-size:16px;}
+.feature-block ul {margin:10px 0 10px 30px;color:#555;}
+.feature-block li {margin-bottom:8px;}
+footer {background:#165DFF;color:#fff;text-align:center;padding:20px;font-size:14px;}
+footer small {display:block;line-height:1.8;opacity:0.9;}
+@media (max-width:768px) {
+    header {flex-direction:column;gap:15px;padding:15px;}
+    #search-input {width:200px;}
+    #menubar a {padding:10px 14px;font-size:14px;}
+    .content-wrap {padding:25px 20px;}
+    .feature-block {padding:20px;}
+}
+</style>
+</head>
+<body>
+<div id="container">
+    <header>
+        <h1 id="logo"><a href="index.html">洪州市育华寄宿高中</a></h1>
+        <div id="header-box">
+            <form id="search-form" onsubmit="handleSearch(event)">
+                <input type="text" id="search-input" name="q" placeholder="搜索站内内容...">
+                <button type="submit">搜索</button>
+            </form>
+        </div>
+    </header>
+
+    <div id="menubar">
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="school-overview.html">学校概况</a></li>
+                <li><a href="school-features.html" class="active">办学特色</a></li>
+                <li><a href="teachers.html">名师风采</a></li>
+                <li><a href="campus-management.html">校园管理</a></li>
+                <li><a href="home-school.html">家校共建</a></li>
+                <li><a href="enrollment.html">招生专栏</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="page-banner">办学特色</div>
+
+    <div class="content-wrap">
+        <div class="feature-block">
+            <h2>一、全封闭军事化管理</h2>
+            <p>学校实行全封闭寄宿制管理，所有学生一律住校，无特殊情况不得外出。由退役武警组成的专业教官团队24小时驻校，全程陪护学生的学习与生活。</p>
+            <ul>
+                <li><strong>作息高度统一：</strong>每日4:30起床、23:40熄灯，从晨跑到晚自修全程按时间表执行，精确到分钟。</li>
+                <li><strong>内务标准化：</strong>被子叠成豆腐块、物品摆放统一线、宿舍卫生每日三次检查，培养严谨细致的习惯。</li>
+                <li><strong>电子设备零容忍：</strong>手机、平板、智能手表等所有电子设备入学即统一收缴，彻底斩断网络干扰。</li>
+                <li><strong>全程无缝管理：</strong>课堂、食堂、宿舍、操场全程有管理人员值守，无监管盲区。</li>
+            </ul>
+        </div>
+
+        <div class="feature-block">
+            <h2>二、行为重塑课程体系</h2>
+            <p>针对叛逆、厌学、网瘾、自控力差等问题，我们将德育融入日常点滴，通过系统化课程重塑学生品格与意志。</p>
+            <ul>
+                <li><strong>感恩教育：</strong>每周主题班会、家书写作、亲子视频连线，让学生理解父母付出，唤醒感恩之心。</li>
+                <li><strong>意志磨练：</strong>每日晨跑、定期队列训练、季度体能拉练，锤炼吃苦耐劳的品质与纪律意识。</li>
+                <li><strong>行为纠偏：</strong>对散漫、顶撞、拖沓等不良行为即时纠正、反复强化，建立条件反射式的规则意识。</li>
+                <li><strong>心理疏导：</strong>专职心理老师驻校，一对一谈心辅导，及时化解情绪问题与心理障碍。</li>
+            </ul>
+        </div>
+
+        <div class="feature-block">
+            <h2>三、小班分层精准教学</h2>
+            <p>每班不超过35人，确保老师关注到每一位学生。入学即建立个人成长档案，根据基础分层施教，不放弃任何一个孩子。</p>
+            <ul>
+                <li><strong>一人一案：</strong>针对薄弱学科制定专属提升计划，明确阶段性目标与落实路径。</li>
+                <li><strong>日清周结：</strong>每晚学科教师坐班辅导，当天知识当天消化；每周周测复盘，查漏补缺。</li>
+                <li><strong>分层走班：</strong>数学、英语等主科实行分层走班教学，匹配不同基础的授课节奏。</li>
+                <li><strong>培优补差：</strong>尖子生冲刺拔高，基础生夯实底线，各有提升路径。</li>
+            </ul>
+        </div>
+
+        <div class="feature-block">
+            <h2>四、高强度学业强化体系</h2>
+            <p>摒弃一切与学习无关的冗余活动，全力聚焦学业提升，打造饱和式、闭环式的高强度学习环境，倒逼学生成绩突破。</p>
+            <ul>
+                <li><strong>超长有效学时：</strong>每日在校纯学习时长达14小时，从早读至晚自习全程饱和排布，杜绝一分钟闲散时间。</li>
+                <li><strong>高密度课业节奏：</strong>知识点拆解到每一节课，课堂练习、随堂检测、错题订正环环相扣，不留知识盲区。</li>
+                <li><strong>三级测评闭环：</strong>日日清、周周测、月月考，成绩全程追踪，退步立即约谈、专项补弱。</li>
+                <li><strong>盯梢式辅导：</strong>晚自习全科教师坐班，一对一盯紧薄弱学生，作业当面批改、问题当场解决。</li>
+                <li><strong>纯学习氛围：</strong>校园内无娱乐、无闲聊、无闲散角落，全员沉浸式刷题背书，用环境带动状态。</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <small>© 2021-2025 洪州市育华寄宿高中 版权所有</small>
+        <small>办学许可证号：洪教民字第XXXXXX号 | 校址：洪州市昌北区育华路88号</small>
+    </footer>
+</div>
+
+<script>
+function handleSearch(event) {
+    event.preventDefault();
+    const keyword = document.getElementById('search-input').value.trim();
+    switch(keyword) {
+        case '黎铭': window.location.href='discipline-liming.html'; break;
+        case '2021': window.location.href='forum-2021.html'; break;
+        case 'ZNH': case 'znh': window.location.href='graduate-znh.html'; break;
+        case '灵魂猎手公司': window.location.href='diary-sh.html'; break;
+        default: alert('未找到相关内容，请尝试其他关键词');
+    }
+}
+</script>
+</body>
+</html>

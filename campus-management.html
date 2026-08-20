@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校园管理 - 洪州市育华寄宿高中</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:"Microsoft YaHei","SimSun",sans-serif;color:#333;background:#f5f7fa;line-height:1.8;}
+#container {max-width:1200px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 12px rgba(0,0,0,0.08);display:flex;flex-direction:column;}
+header {display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:#fff;border-bottom:3px solid #165DFF;}
+#logo h1 {color:#165DFF;font-size:24px;font-weight:700;letter-spacing:1px;}
+#logo a {text-decoration:none;color:inherit;}
+#search-form {display:flex;align-items:center;}
+#search-input {width:260px;height:36px;padding:0 12px;border:1px solid #d0d7de;border-right:none;border-radius:4px 0 0 4px;outline:none;font-size:14px;}
+#search-input:focus {border-color:#165DFF;}
+#search-form button {height:36px;padding:0 18px;background:#165DFF;color:#fff;border:none;border-radius:0 4px 4px 0;cursor:pointer;font-size:14px;}
+#search-form button:hover {background:#0e4bcc;}
+#menubar {background:#165DFF;}
+#menubar ul {display:flex;list-style:none;justify-content:center;flex-wrap:wrap;}
+#menubar a {display:block;padding:14px 28px;color:#fff;text-decoration:none;font-size:16px;transition:background 0.2s;}
+#menubar a:hover,#menubar a.active {background:#0e4bcc;}
+.page-banner {background:#165DFF;color:#fff;padding:35px 40px;font-size:28px;font-weight:bold;}
+.content-wrap {padding:45px 50px;flex:1;}
+.content-wrap h2 {color:#165DFF;margin:30px 0 15px 0;padding-bottom:8px;border-bottom:1px solid #e0e7ff;}
+.content-wrap h2:first-child {margin-top:0;}
+.schedule-table {width:100%;border-collapse:collapse;margin:15px 0;}
+.schedule-table th, .schedule-table td {border:1px solid #d0d7de;padding:12px 15px;text-align:center;}
+.schedule-table th {background:#165DFF;color:#fff;font-weight:normal;}
+.schedule-table tr:nth-child(even) {background:#f5f9ff;}
+.rule-list {margin:15px 0 15px 30px;}
+.rule-list li {margin-bottom:10px;color:#444;}
+.warning-box {background:#fff3cd;border:1px solid #ffe58f;padding:20px;border-radius:6px;margin:20px 0;color:#874d00;}
+footer {background:#165DFF;color:#fff;text-align:center;padding:20px;font-size:14px;}
+footer small {display:block;line-height:1.8;opacity:0.9;}
+@media (max-width:768px) {
+    header {flex-direction:column;gap:15px;padding:15px;}
+    #search-input {width:200px;}
+    #menubar a {padding:10px 14px;font-size:14px;}
+    .content-wrap {padding:25px 20px;}
+    .schedule-table {font-size:14px;}
+    .schedule-table th, .schedule-table td {padding:8px;}
+}
+</style>
+</head>
+<body>
+<div id="container">
+    <header>
+        <h1 id="logo"><a href="index.html">洪州市育华寄宿高中</a></h1>
+        <div id="header-box">
+            <form id="search-form" onsubmit="handleSearch(event)">
+                <input type="text" id="search-input" name="q" placeholder="搜索站内内容...">
+                <button type="submit">搜索</button>
+            </form>
+        </div>
+    </header>
+
+    <div id="menubar">
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="school-overview.html">学校概况</a></li>
+                <li><a href="school-features.html">办学特色</a></li>
+                <li><a href="teachers.html">名师风采</a></li>
+                <li><a href="campus-management.html" class="active">校园管理</a></li>
+                <li><a href="home-school.html">家校共建</a></li>
+                <li><a href="enrollment.html">招生专栏</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="page-banner">校园管理</div>
+
+    <div class="content-wrap">
+        <h2>日常作息时间表</h2>
+        <table class="schedule-table">
+            <tr><th>时间</th><th>内容</th></tr>
+            <tr><td>04:30</td><td>起床、整理内务</td></tr>
+            <tr><td>04:35-04:50</td><td>晨跑</td></tr>
+            <tr><td>04:50-05:00</td><td>早餐</td></tr>
+            <tr><td>05:00-05:30</td><td>早读</td></tr>
+            <tr><td>05:30-12:00</td><td>上午课程（含课间操，全程无闲散）</td></tr>
+            <tr><td>12:00-12:10</td><td>午餐</td></tr>
+            <tr><td>12:10-12:30</td><td>每日通报批评 + 午间自习</td></tr>
+            <tr><td>12:30-18:00</td><td>下午课程</td></tr>
+            <tr><td>18:00-18:10</td><td>晚餐 + 内务检查</td></tr>
+            <tr><td>18:10-23:10</td><td>晚自习（五节，全科教师坐班辅导）</td></tr>
+            <tr><td>23:10-23:30</td><td>洗漱、睡前检查、背诵抽查</td></tr>
+            <tr><td>23:30-23:40</td><td>睡前宣誓</td></tr>
+            <tr><td>23:45</td><td>准时熄灯</td></tr>
+        </table>
+
+        <h2>学生行为规范铁律</h2>
+        <ul class="rule-list">
+            <li><strong>仪容仪表规范：</strong>统一校服、男生寸头、女生扎发，不染发烫发、不佩戴首饰，保持朴素整洁的学生形象。</li>
+            <li><strong>课堂纪律：</strong>上课铃响前入座，起立问好，专心听讲，不交头接耳、不打瞌睡，按时独立完成作业。</li>
+            <li><strong>宿舍管理：</strong>按时作息，保持内务整洁，不串寝、不喧哗，服从教官管理，严禁私藏违禁物品。</li>
+            <li><strong>餐饮纪律：</strong>排队打饭，快速就餐，不浪费粮食，餐后主动收拾餐具，用餐全程禁止交谈。</li>
+            <li><strong>违禁品零容忍：</strong>手机、平板、游戏机、香烟、酒类、管制刀具等一经发现，严肃处理并全校通报。</li>
+        </ul>
+
+        <h2>奖惩制度</h2>
+        <ul class="rule-list">
+            <li><strong>奖励体系：</strong>设立三好学生、学习进步奖、纪律标兵、文明宿舍等多项荣誉，颁发奖状与物质奖励，记入学生成长档案。</li>
+            <li><strong>惩戒体系：</strong>违反纪律视情节轻重给予警告、严重警告、记过、记大过、留校察看处分。屡教不改者进入“静思强化班”进行专项行为矫正。</li>
+            <li><strong>每日通报：</strong>每日午间对当日违纪行为进行点名通报，表扬先进、批评后进，树立明确的行为导向。</li>
+            <li><strong>处分撤销：</strong>受处分学生表现良好、确有悔改的，可在一学期后申请撤销处分，给学生改过自新的机会。</li>
+        </ul>
+
+        <div class="warning-box">
+            <strong>管理说明：</strong>
+            学校实行全封闭军事化管理，校园24小时监控全覆盖，安保人员全天候巡逻。严格的作息与纪律是成绩提升的保障，短暂的辛苦换来的是终身受益的自律与未来。请家长理解并配合学校的管理模式，共同助力孩子蜕变。
+        </div>
+    </div>
+
+    <footer>
+        <small>© 2021-2025 洪州市育华寄宿高中 版权所有</small>
+        <small>办学许可证号：洪教民字第XXXXXX号 | 校址：洪州市昌北区育华路88号</small>
+    </footer>
+</div>
+
+<script>
+function handleSearch(event) {
+    event.preventDefault();
+    const keyword = document.getElementById('search-input').value.trim();
+    switch(keyword) {
+        case '黎铭': window.location.href='discipline-liming.html'; break;
+        case '2021': window.location.href='forum-2021.html'; break;
+        case 'ZNH': case 'znh': window.location.href='graduate-znh.html'; break;
+        case '灵魂猎手公司': window.location.href='diary-sh.html'; break;
+        default: alert('未找到相关内容，请尝试其他关键词');
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学校概况 - 洪州市育华寄宿高中</title>
+<style>
+/* 复用首页公共样式，此处完整保留 */
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:"Microsoft YaHei","SimSun",sans-serif;color:#333;background:#f5f7fa;line-height:1.8;}
+#container {max-width:1200px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 12px rgba(0,0,0,0.08);display:flex;flex-direction:column;}
+header {display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:#fff;border-bottom:3px solid #165DFF;}
+#logo h1 {color:#165DFF;font-size:24px;font-weight:700;letter-spacing:1px;}
+#logo a {text-decoration:none;color:inherit;}
+#search-form {display:flex;align-items:center;}
+#search-input {width:260px;height:36px;padding:0 12px;border:1px solid #d0d7de;border-right:none;border-radius:4px 0 0 4px;outline:none;font-size:14px;}
+#search-input:focus {border-color:#165DFF;}
+#search-form button {height:36px;padding:0 18px;background:#165DFF;color:#fff;border:none;border-radius:0 4px 4px 0;cursor:pointer;font-size:14px;}
+#search-form button:hover {background:#0e4bcc;}
+#menubar {background:#165DFF;}
+#menubar ul {display:flex;list-style:none;justify-content:center;flex-wrap:wrap;}
+#menubar a {display:block;padding:14px 28px;color:#fff;text-decoration:none;font-size:16px;transition:background 0.2s;}
+#menubar a:hover,#menubar a.active {background:#0e4bcc;}
+.page-banner {background:#165DFF;color:#fff;padding:35px 40px;font-size:28px;font-weight:bold;}
+.content-wrap {padding:45px 50px;flex:1;}
+.content-wrap h2 {color:#165DFF;margin:30px 0 15px 0;padding-bottom:8px;border-bottom:1px solid #e0e7ff;}
+.content-wrap h2:first-child {margin-top:0;}
+.content-wrap p {margin-bottom:15px;text-indent:2em;color:#444;font-size:16px;}
+.honor-list {display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0;}
+.honor-item {background:#f5f9ff;padding:15px 20px;border-left:4px solid #165DFF;border-radius:0 4px 4px 0;}
+footer {background:#165DFF;color:#fff;text-align:center;padding:20px;font-size:14px;}
+footer small {display:block;line-height:1.8;opacity:0.9;}
+@media (max-width:768px) {
+    header {flex-direction:column;gap:15px;padding:15px;}
+    #search-input {width:200px;}
+    #menubar a {padding:10px 14px;font-size:14px;}
+    .content-wrap {padding:25px 20px;}
+    .honor-list {grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div id="container">
+    <header>
+        <h1 id="logo"><a href="index.html">洪州市育华寄宿高中</a></h1>
+        <div id="header-box">
+            <form id="search-form" onsubmit="handleSearch(event)">
+                <input type="text" id="search-input" name="q" placeholder="搜索站内内容...">
+                <button type="submit">搜索</button>
+            </form>
+        </div>
+    </header>
+
+    <div id="menubar">
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="school-overview.html" class="active">学校概况</a></li>
+                <li><a href="school-features.html">办学特色</a></li>
+                <li><a href="teachers.html">名师风采</a></li>
+                <li><a href="campus-management.html">校园管理</a></li>
+                <li><a href="home-school.html">家校共建</a></li>
+                <li><a href="enrollment.html">招生专栏</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="page-banner">学校概况</div>
+
+    <div class="content-wrap">
+        <h2>学校简介</h2>
+        <p>洪州市育华寄宿高中创办于2010年，是经洪州市教育局批准成立的全日制、全封闭、准军事化管理的民办高级中学。学校坐落于洪州市昌北区，占地120余亩，建筑面积6万余平方米，可容纳1800名学生在校学习生活。</p>
+        <p>学校远离闹市、环境清幽，无外界商业娱乐干扰，是潜心读书、矫正习惯、重塑自我的理想场所。建校十五年来，我们始终专注于“问题学生转化”与“学业低进高出”两大核心目标，帮助近万名学生走出迷茫，考入理想大学。</p>
+
+        <h2>办学理念</h2>
+        <p><strong>以严治校，以爱育人。</strong>我们坚信，没有天生的坏孩子，只有缺乏正确引导的孩子。严格的制度是底线，真诚的关爱是内核。我们用军事化管理斩断坏习惯的土壤，用耐心陪伴唤醒学生内心的驱动力。</p>
+        <p>独创“三阶重塑”培养体系：第一阶行为矫正，建立规则意识；第二阶内驱唤醒，树立人生目标；第三阶学业强化，实现成绩突破。三步递进，让学生从被动服从到主动进取，完成真正的蜕变。</p>
+
+        <h2>办学成果</h2>
+        <p>十五年来，学校本科上线率连年攀升，2021届高考本科上线率突破95%，一本上线率达38%。大批入学时成绩中下游、存在行为习惯问题的学生，经过三年培养，成功考入本科及重点院校。</p>
+        <p>学校先后获得“洪州市民办教育先进单位”“市民办高中教学质量优秀奖”“青少年行为规范教育示范基地”等多项荣誉，得到教育主管部门与广大家长的高度认可。</p>
+
+        <h2>学校荣誉</h2>
+        <div class="honor-list">
+            <div class="honor-item">洪州市民办教育先进单位</div>
+            <div class="honor-item">市民办高中教学质量优秀奖</div>
+            <div class="honor-item">青少年行为规范教育示范基地</div>
+            <div class="honor-item">市心理健康教育特色学校</div>
+            <div class="honor-item">省军事化管理示范学校</div>
+            <div class="honor-item">家长满意民办学校</div>
+        </div>
+    </div>
+
+    <footer>
+        <small>© 2021-2025 洪州市育华寄宿高中 版权所有</small>
+        <small>办学许可证号：洪教民字第XXXXXX号 | 校址：洪州市昌北区育华路88号</small>
+    </footer>
+</div>
+
+<script>
+function handleSearch(event) {
+    event.preventDefault();
+    const keyword = document.getElementById('search-input').value.trim();
+    switch(keyword) {
+        case '黎铭': window.location.href='discipline-liming.html'; break;
+        case '2021': window.location.href='forum-2021.html'; break;
+        case 'ZNH': case 'znh': window.location.href='graduate-znh.html'; break;
+        case '灵魂猎手公司': window.location.href='diary-sh.html'; break;
+        default: alert('未找到相关内容，请尝试其他关键词');
+    }
+}
+</script>
+</body>
+</html>

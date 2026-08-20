@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家校共建 - 洪州市育华寄宿高中</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:"Microsoft YaHei","SimSun",sans-serif;color:#333;background:#f5f7fa;line-height:1.8;}
+#container {max-width:1200px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 12px rgba(0,0,0,0.08);display:flex;flex-direction:column;}
+header {display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:#fff;border-bottom:3px solid #165DFF;}
+#logo h1 {color:#165DFF;font-size:24px;font-weight:700;letter-spacing:1px;}
+#logo a {text-decoration:none;color:inherit;}
+#search-form {display:flex;align-items:center;}
+#search-input {width:260px;height:36px;padding:0 12px;border:1px solid #d0d7de;border-right:none;border-radius:4px 0 0 4px;outline:none;font-size:14px;}
+#search-input:focus {border-color:#165DFF;}
+#search-form button {height:36px;padding:0 18px;background:#165DFF;color:#fff;border:none;border-radius:0 4px 4px 0;cursor:pointer;font-size:14px;}
+#search-form button:hover {background:#0e4bcc;}
+#menubar {background:#165DFF;}
+#menubar ul {display:flex;list-style:none;justify-content:center;flex-wrap:wrap;}
+#menubar a {display:block;padding:14px 28px;color:#fff;text-decoration:none;font-size:16px;transition:background 0.2s;}
+#menubar a:hover,#menubar a.active {background:#0e4bcc;}
+.page-banner {background:#165DFF;color:#fff;padding:35px 40px;font-size:28px;font-weight:bold;}
+.content-wrap {padding:45px 50px;flex:1;}
+.content-wrap h2 {color:#165DFF;margin:30px 0 15px 0;padding-bottom:8px;border-bottom:1px solid #e0e7ff;}
+.content-wrap h2:first-child {margin-top:0;}
+.mechanism-cards {display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin:20px 0;}
+.mech-card {background:#f5f9ff;padding:25px;border-radius:6px;text-align:center;border-top:3px solid #165DFF;}
+.mech-card h4 {color:#165DFF;margin-bottom:10px;font-size:18px;}
+.mech-card p {font-size:14px;color:#555;text-indent:0;}
+.testimonial {background:#f8faff;padding:25px;border-radius:6px;margin-bottom:20px;border-left:4px solid #165DFF;}
+.testimonial .author {color:#165DFF;font-weight:bold;margin-bottom:8px;}
+.testimonial .content {color:#444;font-size:15px;}
+.forum-entry {background:#fff3cd;border:1px solid #ffe58f;padding:20px;border-radius:6px;text-align:center;margin:25px 0;}
+.forum-entry p {margin-bottom:10px;}
+.forum-btn {display:inline-block;padding:10px 25px;background:#165DFF;color:#fff;text-decoration:none;border-radius:4px;}
+.forum-btn:hover {background:#0e4bcc;}
+
+/* 心理测试入口卡片 */
+.psych-entry {
+    background: linear-gradient(135deg, #e8f3ff 0%, #f0f7ff 100%);
+    border: 1px solid #b8d4ff;
+    border-radius: 8px;
+    padding: 30px;
+    margin: 30px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.psych-entry h3 {
+    color: #165DFF;
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+.psych-entry p {
+    color: #555;
+    font-size: 14px;
+}
+.psych-btn {
+    padding: 12px 30px;
+    background: #165DFF;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 16px;
+    white-space: nowrap;
+}
+.psych-btn:hover {
+    background: #0e4bcc;
+}
+
+footer {background:#165DFF;color:#fff;text-align:center;padding:20px;font-size:14px;}
+footer small {display:block;line-height:1.8;opacity:0.9;}
+@media (max-width:768px) {
+    header {flex-direction:column;gap:15px;padding:15px;}
+    #search-input {width:200px;}
+    #menubar a {padding:10px 14px;font-size:14px;}
+    .content-wrap {padding:25px 20px;}
+    .mechanism-cards {grid-template-columns:1fr;}
+    .psych-entry {flex-direction:column;gap:15px;text-align:center;}
+}
+</style>
+</head>
+<body>
+<div id="container">
+    <header>
+        <h1 id="logo"><a href="index.html">洪州市育华寄宿高中</a></h1>
+        <div id="header-box">
+            <form id="search-form" onsubmit="handleSearch(event)">
+                <input type="text" id="search-input" name="q" placeholder="搜索站内内容...">
+                <button type="submit">搜索</button>
+            </form>
+        </div>
+    </header>
+
+    <div id="menubar">
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="school-overview.html">学校概况</a></li>
+                <li><a href="school-features.html">办学特色</a></li>
+                <li><a href="teachers.html">名师风采</a></li>
+                <li><a href="campus-management.html">校园管理</a></li>
+                <li><a href="home-school.html" class="active">家校共建</a></li>
+                <li><a href="enrollment.html">招生专栏</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="page-banner">家校共建</div>
+
+    <div class="content-wrap">
+        <h2>家校沟通机制</h2>
+        <p>我们深知，孩子的成长离不开学校与家庭的共同努力。育华建立了三维一体的家校沟通体系，让家长实时掌握孩子动态，全程参与孩子的蜕变。</p>
+        <div class="mechanism-cards">
+            <div class="mech-card">
+                <h4>每周成长报告</h4>
+                <p>每周班主任出具书面成长报告，涵盖学业、纪律、生活、心理各方面，让家长全面了解孩子在校状态。</p>
+            </div>
+            <div class="mech-card">
+                <h4>一对一沟通群</h4>
+                <p>每位学生建立专属家校沟通群，班主任、教官、心理老师共同在群内，家长可随时咨询，24小时内必有回复。</p>
+            </div>
+            <div class="mech-card">
+                <h4>家长开放日</h4>
+                <p>每月一次家长开放日，家长可入校随堂听课、参观宿舍、与孩子共同就餐，直观感受校园生活。</p>
+            </div>
+        </div>
+
+        <!-- 学生心理测试入口 -->
+        <div class="psych-entry">
+            <div>
+                <h3>学生心理健康测评系统</h3>
+                <p>面向在校学生开放的专业心理状态自评系统，匿名提交，科学评估，守护学生心理健康</p>
+            </div>
+            <a href="psychology-test.html" class="psych-btn">进入测评</a>
+        </div>
+
+        <h2>育华家校论坛</h2>
+        <p>育华家校论坛是家长们交流心得、分享喜悦、见证成长的平台。无数家长在这里记录孩子的变化，分享教育感悟，互相鼓励支持。</p>
+        
+        <div class="forum-entry">
+            <p>查看更多家长真实心声与成长故事</p>
+            <a href="javascript:alert('请通过搜索功能访问论坛归档内容')" class="forum-btn">进入育华家校论坛</a>
+        </div>
+
+        <h2>家长心声精选</h2>
+        <div class="testimonial">
+            <div class="author">张先生 高二学生家长</div>
+            <div class="content">孩子以前沉迷游戏，关起房门不说话，亲子关系降到冰点。送到育华半年，放假回家主动和我们聊学校的事，还帮着做家务。成绩虽然不是一下子突飞猛进，但整个人的精神面貌完全不一样了，感谢育华让我们找回了儿子。</div>
+        </div>
+        <div class="testimonial">
+            <div class="author">李女士 高三学生家长</div>
+            <div class="content">当初是抱着试一试的心态来的，孩子在原来的学校已经跟不上了。没想到这里的老师真的很负责，每天晚自习都陪着，基础一点点补上来。今年高考超了本科线四十分，我们全家都激动得不行。真的感谢每一位老师的付出。</div>
+        </div>
+        <div class="testimonial">
+            <div class="author">王先生 毕业生家长</div>
+            <div class="content">孩子从育华毕业考上大学后，自律性一直保持得很好，大学第一年就拿了奖学金。现在回头看，当初狠心送进去是最正确的决定。孩子成长路上，有时候真的需要推一把，育华就是那股正确的推力。</div>
+        </div>
+    </div>
+
+    <footer>
+        <small>© 2021-2025 洪州市育华寄宿高中 版权所有</small>
+        <small>办学许可证号：洪教民字第XXXXXX号 | 校址：洪州市昌北区育华路88号</small>
+    </footer>
+</div>
+
+<script>
+function handleSearch(event) {
+    event.preventDefault();
+    const keyword = document.getElementById('search-input').value.trim();
+    switch(keyword) {
+        case '黎铭': window.location.href='discipline-liming.html'; break;
+        case '2021': window.location.href='forum-2021.html'; break;
+        case 'ZNH': case 'znh': window.location.href='graduate-znh.html'; break;
+        case '灵魂猎手公司': window.location.href='diary-sh.html'; break;
+        default: alert('未找到相关内容，请尝试其他关键词');
+    }
+}
+</script>
+</body>
+</html>

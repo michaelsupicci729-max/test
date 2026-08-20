@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学生心理健康测评 - 洪州市育华寄宿高中</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:"Microsoft YaHei","SimSun",sans-serif;color:#333;background:#f5f7fa;line-height:1.8;}
+#container {max-width:800px;margin:50px auto;background:#fff;min-height:600px;box-shadow:0 0 12px rgba(0,0,0,0.08);border-radius:8px;}
+.test-header {background:#165DFF;color:#fff;padding:25px 40px;border-radius:8px 8px 0 0;}
+.test-header h1 {font-size:22px;font-weight:normal;}
+.progress-bar {height:6px;background:#e0e7ff;margin:0 40px;}
+.progress-fill {height:100%;background:#165DFF;width:3.3%;transition:width 0.3s;}
+.test-body {padding:50px 60px;}
+.question-num {color:#165DFF;font-size:16px;margin-bottom:15px;}
+.question-text {font-size:20px;margin-bottom:40px;line-height:1.6;}
+.options {display:flex;flex-direction:column;gap:15px;margin-bottom:50px;}
+.option-item {
+    padding:15px 20px;
+    border:1px solid #d0d7de;
+    border-radius:6px;
+    cursor:pointer;
+    transition:all 0.2s;
+}
+.option-item:hover {border-color:#165DFF;background:#f5f9ff;}
+.option-item.selected {border-color:#165DFF;background:#e8f0ff;color:#165DFF;}
+.btn-group {display:flex;justify-content:flex-end;}
+.confirm-btn {
+    padding:12px 40px;
+    background:#165DFF;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+.confirm-btn:hover {background:#0e4bcc;}
+.confirm-btn:disabled {background:#ccc;cursor:not-allowed;}
+@media (max-width:768px) {
+    #container {margin:20px;border-radius:6px;}
+    .test-header {padding:20px;}
+    .test-body {padding:30px 25px;}
+    .question-text {font-size:18px;}
+}
+</style>
+</head>
+<body>
+<div id="container">
+    <div class="test-header">
+        <h1>学生心理健康自评量表</h1>
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="test-body">
+        <div class="question-num">第 <span id="currentNum">1</span> / 30 题</div>
+        <div class="question-text" id="questionText"></div>
+        <div class="options" id="optionsBox">
+            <div class="option-item" data-value="总是">总是</div>
+            <div class="option-item" data-value="经常">经常</div>
+            <div class="option-item" data-value="偶尔">偶尔</div>
+            <div class="option-item" data-value="从不">从不</div>
+        </div>
+        <div class="btn-group">
+            <button class="confirm-btn" id="confirmBtn" disabled onclick="nextQuestion()">确认并继续</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// 30道题目
+const questions = [
+    "你会经常感觉到头痛吗？",
+    "你会经常失眠、难以入睡吗？",
+    "你会经常感到情绪低落、提不起劲吗？",
+    "你会经常感到心慌、胸闷吗？",
+    "你会经常食欲下降、不想吃饭吗？",
+    "你会经常容易发脾气、烦躁易怒吗？",
+    "你会经常感到注意力难以集中吗？",
+    "你会经常对以前喜欢的事情失去兴趣吗？",
+    "你会经常感到身体疲惫、无力吗？",
+    "你会经常看你头顶的人吗？",
+    "你会经常感到莫名的担心、焦虑吗？",
+    "你会经常做噩梦、半夜惊醒吗？",
+    "你会经常觉得自己不如别人吗？",
+    "你会经常不想和人说话、想独处吗？",
+    "你会经常感到肌肉紧张、酸痛吗？",
+    "你会经常记性变差、忘事吗？",
+    "你会经常对未来感到迷茫、没有希望吗？",
+    "你会经常因为小事而难过吗？",
+    "你会经常感到呼吸不畅、喘不上气吗？",
+    "你会经常觉得生活没有意义吗？",
+    "你会经常和家人发生矛盾吗？",
+    "你经常会有逃跑的想法吗？",
+    "你会经常难以控制自己的情绪吗？",
+    "你会经常感到孤独、没人理解吗？",
+    "你会经常出现肠胃不适的情况吗？",
+    "你会经常觉得自己做什么都做不好吗？",
+    "你会经常难以做出决定、犹豫不决吗？",
+    "你会经常感到压抑、喘不过气吗？",
+    "你会经常不想去学校、不想学习吗？",
+    "你会经常希望时间可以停下来吗？"
+];
+
+let currentIndex = 0;
+let selectedValue = '';
+
+// 初始化题目
+function renderQuestion() {
+    document.getElementById('currentNum').textContent = currentIndex + 1;
+    document.getElementById('questionText').textContent = questions[currentIndex];
+    document.getElementById('progressFill').style.width = ((currentIndex + 1) / 30 * 100) + '%';
+    
+    // 重置选项
+    selectedValue = '';
+    document.querySelectorAll('.option-item').forEach(item => {
+        item.classList.remove('selected');
+    });
+    document.getElementById('confirmBtn').disabled = true;
+    
+    // 更新按钮文字
+    document.getElementById('confirmBtn').textContent = currentIndex === 29 ? '提交并参与抽奖' : '确认并继续';
+}
+
+// 选项点击事件
+document.querySelectorAll('.option-item').forEach(item => {
+    item.addEventListener('click', function() {
+        const value = this.getAttribute('data-value');
+        
+        // 选“总是”的特殊逻辑
+        if (value === '总是') {
+            alert('该选项暂时无法选择');
+            // 强制选中“从不”
+            document.querySelectorAll('.option-item').forEach(i => i.classList.remove('selected'));
+            document.querySelector('[data-value="从不"]').classList.add('selected');
+            selectedValue = '从不';
+        } else {
+            document.querySelectorAll('.option-item').forEach(i => i.classList.remove('selected'));
+            this.classList.add('selected');
+            selectedValue = value;
+        }
+        
+        document.getElementById('confirmBtn').disabled = false;
+    });
+});
+
+// 下一题
+function nextQuestion() {
+    if (currentIndex < 29) {
+        currentIndex++;
+        renderQuestion();
+    } else {
+        // 提交完成，跳转到抽奖页
+        window.location.href = 'lottery.html';
+    }
+}
+
+// 初始化
+renderQuestion();
+</script>
+</body>
+</html>
