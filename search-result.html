@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>搜索结果 - 帷幕观察</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    line-height: 1.7;
+}
+.container {
+    width: 100%;
+    max-width: 1200px;
+    height: 100vh;
+    margin: 0 auto;
+    display: flex;
+    background: #f5f5f5;
+    box-shadow: 0 0 20px rgba(0,0,0,0.08);
+}
+
+/* 左侧导航栏 */
+.sidebar-left {
+    width: 60px;
+    background: #2e2e2e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 35px;
+    flex-shrink: 0;
+}
+.back-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-bottom: 30px;
+    transition: 0.2s;
+}
+.back-btn:hover {background:#444;}
+.back-btn svg {width:20px;height:20px;fill:#fff;}
+.nav-item {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    transition: 0.2s;
+}
+.nav-item svg {width:22px;height:22px;fill:#8c8c8c;}
+
+/* 中间列表栏 */
+.sidebar-mid {
+    width: 250px;
+    background: #e6e6e6;
+    border-right: 1px solid #d6d6d6;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+.search-wrap {
+    padding: 25px 12px 12px 12px;
+    background: #f7f7f7;
+}
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #07c160;
+    border-radius: 4px;
+    padding: 4px 8px;
+    width: 100%;
+}
+.search-box svg {width:14px;height:14px;fill:#07c160;flex-shrink:0;}
+.search-box input {
+    width: 100%;
+    padding-left: 6px;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 12px;
+    color: #333;
+    font-family: inherit;
+}
+.list-title {
+    font-size: 12px;
+    color: #999;
+    padding: 12px 15px 8px;
+    border-bottom: 1px solid #ddd;
+}
+.result-count {
+    padding: 10px 15px;
+    font-size: 12px;
+    color: #888;
+    background: #f0f0f0;
+}
+
+/* 右侧主内容区 */
+.main-content {
+    flex: 1;
+    background: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.content-header {
+    padding: 20px 30px;
+    border-bottom: 1px solid #e7e7e7;
+    font-size: 16px;
+    font-weight: 500;
+    color: #000;
+    background: #f5f5f5;
+}
+.content-header .keyword {color:#07c160;font-weight:bold;}
+.feed-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 30px 40px;
+}
+
+/* 搜索结果卡片 */
+.result-card {
+    background: #fff;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #eaeaea;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+    display: flex;
+    gap: 18px;
+}
+.result-card:hover {box-shadow:0 2px 12px rgba(0,0,0,0.08);}
+.result-thumb {
+    width: 120px;
+    height: 90px;
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #f0f0f0;
+}
+.result-thumb img {width:100%;height:100%;object-fit:cover;}
+.result-info {flex:1;min-width:0;}
+.result-title {
+    font-size: 16px;
+    color: #1a1a1a;
+    font-weight: 500;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+.result-title:hover {color:#07c160;}
+.result-desc {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+.result-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #aaa;
+}
+.result-source {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.result-source img {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+}
+
+/* 滚动条 */
+.feed-scroll::-webkit-scrollbar {width:6px;}
+.feed-scroll::-webkit-scrollbar-thumb {background:#ccc;border-radius:3px;}
+.feed-scroll::-webkit-scrollbar-track {background:transparent;}
+</style>
+</head>
+<body>
+<div class="container">
+    <!-- 左侧导航栏 -->
+    <div class="sidebar-left">
+        <div class="back-btn" onclick="goBack()" title="返回">
+            <svg viewBox="0 0 1024 1024"><path d="M724.8 892.8 310.4 512l414.4-380.8 54.4 51.2L419.2 512l360 329.6z"/></svg>
+        </div>
+        <div class="nav-item">
+            <svg viewBox="0 0 1024 1024"><path d="M512 128C246.9 128 32 308.2 32 530.6c0 126.5 67.8 240 178.6 313.6-6 40.8-25.2 92.4-66 142 41.5 0 120-11.8 193.3-64.4C401.7 941.1 455.7 952 512 952c265.1 0 480-180.2 480-402.6S777.1 128 512 128z"/></svg>
+        </div>
+        <div class="nav-item">
+            <svg viewBox="0 0 1024 1024"><path d="M512 85.333333c235.648 0 426.666667 191.018667 426.666667 426.666667s-191.018667 426.666667-426.666667 426.666667S85.333333 747.648 85.333333 512 276.352 85.333333 512 85.333333z m0 170.666667a256 256 0 1 0 0 512 256 256 0 0 0 0-512z"/></svg>
+        </div>
+    </div>
+
+    <!-- 中间列表栏 -->
+    <div class="sidebar-mid">
+        <div class="search-wrap">
+            <div class="search-box">
+                <svg viewBox="0 0 1024 1024"><path d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.6-87.9-212.1C567.5 143.3 492.2 112 412 112c-80.2 0-155.6 31.3-212.1 87.9C143.3 256.4 112 331.8 112 412c0 80.2 31.3 155.6 87.9 212.1C256.4 680.7 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a40.2 40.2 0 0 0 56.8-56.8z"/></svg>
+                <input type="text" id="searchInput" value="育华寄宿高中" onkeydown="onSearch(event)">
+            </div>
+        </div>
+        <div class="result-count">共找到 2 条相关结果</div>
+        <div class="list-title">综合排序</div>
+    </div>
+
+    <!-- 右侧主内容 -->
+    <div class="main-content">
+        <div class="content-header">
+            搜索 "<span class="keyword" id="keywordText">育华寄宿高中</span>" 的结果
+        </div>
+        <div class="feed-scroll">
+            <!-- 结果1 -->
+            <div class="result-card" onclick="location.href='news-hongzhou.html'">
+                <div class="result-thumb">
+                    <img src="./yuhua/gzh1.png" alt="新闻配图">
+                </div>
+                <div class="result-info">
+                    <div class="result-title">洪州新闻 | 深度报道：育华寄宿高中学生意外离世事件调查</div>
+                    <div class="result-desc">近日，一起发生在洪州市育华寄宿高中的学生死亡事件，在网络上迅速发酵，裹挟着大量真假难辨的信息碎片，将这座一向以严格管理、矫正青少年行为问题著称的私立学校推上了舆论风口。</div>
+                    <div class="result-meta">
+                        <div class="result-source">
+                            <img src="./yuhua/tx1.png" alt="头像">
+                            <span>洪州新闻</span>
+                        </div>
+                        <span>原创栏目</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 结果2 -->
+            <div class="result-card" onclick="location.href='news-expose.html'">
+                <div class="result-thumb">
+                    <img src="./yuhua/gzh2.png" alt="新闻配图">
+                </div>
+                <div class="result-info">
+                    <div class="result-title">曝光！育华寄宿高中体罚虐待黑幕，学生电击身亡</div>
+                    <div class="result-desc">近日，洪州市一所名为"育华寄宿高中"的私立学校，因涉嫌长期对学生实施严重体罚及虐待行为，被推上舆论风口浪尖。该校以"戒除网瘾"为名招收生源，却被曝出校内存在电击、水淹、禁闭等非人道管理手段。</div>
+                    <div class="result-meta">
+                        <div class="result-source">
+                            <img src="./yuhua/tx2.png" alt="头像">
+                            <span>民生观察报</span>
+                        </div>
+                        <span>原创栏目</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function goBack() {
+    window.location.href = 'weimu-blog.html';
+}
+
+function onSearch(e) {
+    if (e.key === 'Enter') {
+        const val = e.target.value.trim();
+        if (val) {
+            document.getElementById('keywordText').textContent = val;
+        }
+    }
+}
+
+// 读取URL参数
+window.onload = function() {
+    const params = new URLSearchParams(window.location.search);
+    const kw = params.get('keyword');
+    if (kw) {
+        document.getElementById('searchInput').value = kw;
+        document.getElementById('keywordText').textContent = kw;
+    }
+}
+</script>
+</body>
+</html>
